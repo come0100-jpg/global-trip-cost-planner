@@ -1,0 +1,20 @@
+{
+  "name": "Global Trip Cost & Spot Planner",
+  "short_name": "Trip Cost",
+  "description": "Estimate flights, hotels, meals, transport and sight tickets for 24 cities in 13 countries, in USD, KRW and the local currency. Installable, works offline.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "en",
+  "dir": "ltr",
+  "theme_color": "#7c3aed",
+  "background_color": "#f6f4fc",
+  "categories": ["travel", "utilities", "finance"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DNGVSZ3SN9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DNGVSZ3SN9');
+  </script>
+  <meta name="google-site-verification" content="7sjiQkniqBEq8O-aoL6-lUir7AMXsJ01keIUMbL_LYg">
+  <title>Global Trip Cost &amp; Spot Planner — Estimate Flights, Hotels, Food &amp; Sights for 24 Cities</title>
+  <meta name="description" content="Free trip cost estimator for 24 popular cities in 13 countries: pick a city, choose nights and hotel style, tick the sights you want and see flights, lodging, meals, transport and tickets in USD, KRW and the local currency. Every price is editable.">
+  <meta name="robots" content="index,follow">
+  <meta name="keywords" content="trip cost calculator, travel budget planner, travel cost estimator, vacation cost calculator, Japan trip cost, Tokyo trip budget, Thailand travel budget, Vietnam trip cost, Paris trip cost, New York trip cost, Seoul trip budget, attractions ticket cost, flight hotel food transport calculator, 여행 경비 계산기, 여행 예산 계산기">
+  <link rel="canonical" href="https://come0100-jpg.github.io/global-trip-cost-planner/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Global Trip Cost &amp; Spot Planner">
+  <meta property="og:title" content="Global Trip Cost &amp; Spot Planner — Flights, Hotels, Food &amp; Sights in One Estimate">
+  <meta property="og:description" content="Pick from 24 cities in 13 countries, tick the sights you want, edit any price and see the total in USD, KRW and the local currency. Free, in your browser.">
+  <meta property="og:url" content="https://come0100-jpg.github.io/global-trip-cost-planner/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c3aed'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 35l36-17-11 34-8-12-17-5z'/%3E%3Cpath d='M31 40l19-22'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Trip Cost">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css?v=20261219a">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Global Trip Cost & Spot Planner",
+    "url": "https://come0100-jpg.github.io/global-trip-cost-planner/",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": ["en", "ko"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "Trip cost calculator for 24 popular cities in 13 countries (Japan, Thailand, Vietnam, Taiwan, Singapore, France, UK, Italy, Spain, Czechia, USA, Australia, South Korea)",
+      "Per-city reference data: currency, exchange rate, round-trip flight range, three hotel tiers, meals and local transport per day",
+      "8 attractions per city with estimated ticket prices, plus custom sight entry",
+      "Editable unit prices and contingency buffer with live totals in USD, KRW and the local currency",
+      "Copy and print trip budget summary; installable offline web app (PWA)"
+    ],
+    "description": "Free travel cost estimator and sight planner. Choose a country and city, nights, hotel style and sights — flights, lodging, meals, transport and tickets add up in USD, KRW and the local currency. Every price is editable and all calculations run in the browser.",
+    "publisher": { "@type": "Organization", "name": "Everyday Smart Living", "url": "https://everydaysmartliving-tips.blogspot.com" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#planner" data-i18n="skipLink">Skip to the planner</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Global Trip Cost &amp; Spot Planner home">
+        <span class="brand-mark" aria-hidden="true">✈</span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand">Global Trip Cost &amp; Spot Planner</span>
+          <span class="brand-tag" data-i18n="brandTag">by Everyday Smart Living</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+          <span id="lang-label">한국어</span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-label" id="theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero container" id="top">
+    <p class="eyebrow" data-i18n="heroEyebrow">Free · No sign-up · 100% in your browser</p>
+    <h1 data-i18n-html="heroTitle">Know the cost of your trip, <em>before you book.</em></h1>
+    <p class="lede" data-i18n="heroLede">Pick a country and city, choose your nights and hotel style, tick the sights you want — and watch flights, lodging, meals, transport and tickets add up in USD, KRW and the local currency. Every price is a starting estimate you can edit.</p>
+    <ul class="hero-chips">
+      <li data-i18n="chip1">24 cities · 13 countries</li>
+      <li data-i18n="chip2">8 sights per city</li>
+      <li data-i18n="chip3">Editable prices</li>
+      <li data-i18n="chip4">Copy &amp; print summary</li>
+      <li data-i18n="chip5">Works offline (PWA)</li>
+    </ul>
+    <p class="estimate-banner"><span aria-hidden="true">ℹ️</span> <span data-i18n="estimateNote">Planning estimates — not live prices. Every unit price can be edited.</span></p>
+  </section>
+
+  <main>
+    <section class="planner-section container" id="planner" aria-label="Trip cost planner">
+      <div class="planner-grid">
+        <div class="controls-col">
+
+          <section class="step-card" id="step-1">
+            <div class="step-head"><h2 class="step-title" data-i18n="step1">1 · Destination</h2></div>
+            <p class="step-sub" data-i18n="step1Sub">Pick a country, then a city. Reference prices fill in automatically.</p>
+            <div class="field-grid">
+              <label class="field" for="country">
+                <span class="field-label" data-i18n="countryLabel">Country</span>
+                <select id="country" name="country"></select>
+              </label>
+              <label class="field" for="city">
+                <span class="field-label" data-i18n="cityLabel">City</span>
+                <select id="city" name="city"></select>
+              </label>
+            </div>
+            <div class="facts-row">
+              <div class="fact"><span class="fact-label" data-i18n="factCurrency">Currency</span><span class="fact-value" id="fact-currency">—</span></div>
+              <div class="fact"><span class="fact-label" data-i18n="factRate">Reference rate</span><span class="fact-value" id="fact-rate">—</span></div>
+              <div class="fact"><span class="fact-label" data-i18n="factFlight">Round-trip flight (ref.)</span><span class="fact-value" id="fact-flight">—</span></div>
+              <div class="fact"><span class="fact-label" data-i18n="factSpots">Sights listed</span><span class="fact-value" id="fact-spots">—</span></div>
+            </div>
+            <p class="rates-note" data-i18n="ratesNote">Fixed reference exchange rates (Dec 2026) — for display only, not live rates.</p>
+          </section>
+
+          <section class="step-card" id="step-2">
+            <div class="step-head"><h2 class="step-title" data-i18n="step2">2 · Trip length &amp; style</h2></div>
+            <div class="field-grid field-grid--3">
+              <label class="field" for="adults">
+                <span class="field-label"><span data-i18n="adultsLabel">Adults</span><span class="unit-tag" id="unit-adults">travelers</span></span>
+                <input id="adults" name="adults" type="number" min="1" max="30" step="1" value="2" inputmode="numeric">
+              </label>
+              <label class="field" for="nights">
+                <span class="field-label"><span data-i18n="nightsLabel">Nights</span><span class="unit-tag" id="unit-nights">nights</span></span>
+                <input id="nights" name="nights" type="number" min="1" max="90" step="1" value="5" inputmode="numeric">
+              </label>
+              <label class="field" for="rooms">
+                <span class="field-label"><span data-i18n="roomsLabel">Rooms</span><span class="unit-tag" id="unit-rooms">rooms</span></span>
+                <input id="rooms" name="rooms" type="number" min="1" max="15" step="1" value="1" inputmode="numeric">
+              </label>
+            </div>
+            <p class="trip-summary" id="trip-summary"></p>
+            <div class="tier-block">
+              <span class="field-label" data-i18n="tierLabel">Hotel style</span>
+              <div class="pill-group" role="group" aria-label="Hotel style" style="margin-top:0.45rem;">
+                <button type="button" class="pill-btn" data-tier="value" data-i18n="tierValue">Value</button>
+                <button type="button" class="pill-btn is-active" data-tier="mid" data-i18n="tierMid">3-star</button>
+                <button type="button" class="pill-btn" data-tier="lux" data-i18n="tierLux">4–5 star</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="step-card" id="step-3">
+            <div class="step-head"><h2 class="step-title" data-i18n="step3">3 · Travel costs (edit any price)</h2></div>
+            <p class="step-sub" data-i18n="step3Sub">Prices start from this city's reference values. Change any number to match the quote you found.</p>
+            <div class="inline-row">
+              <span class="inline-label" data-i18n="priceCurrencyLabel">Show prices in</span>
+              <div class="pill-group" role="group" aria-label="Input currency">
+                <button type="button" class="pill-btn pill-btn--sm is-active" data-incur="USD">USD</button>
+                <button type="button" class="pill-btn pill-btn--sm" data-incur="KRW">KRW</button>
+              </div>
+            </div>
+            <div class="field-grid field-grid--costs">
+              <label class="field" for="in-flight">
+                <span class="field-label"><span data-i18n="flightLabel">Round-trip flights (per person)</span><span class="unit-tag" data-unit>USD</span></span>
+                <input id="in-flight" name="flight" type="number" min="0" step="1" inputmode="numeric">
+                <span class="field-hint" id="hint-flight"></span>
+              </label>
+              <label class="field" for="in-lodging">
+                <span class="field-label"><span data-i18n="lodgingLabel">Hotel (per room / night)</span><span class="unit-tag" data-unit>USD</span></span>
+                <input id="in-lodging" name="lodging" type="number" min="0" step="1" inputmode="numeric">
+                <span class="field-hint" id="hint-lodging"></span>
+              </label>
+              <label class="field" for="in-food">
+                <span class="field-label"><span data-i18n="foodLabel">Meals (per person / day)</span><span class="unit-tag" data-unit>USD</span></span>
+                <input id="in-food" name="food" type="number" min="0" step="1" inputmode="numeric">
+                <span class="field-hint" id="hint-food"></span>
+              </label>
+              <label class="field" for="in-transport">
+                <span class="field-label"><span data-i18n="transportLabel">Local transport (per person / day)</span><span class="unit-tag" data-unit>USD</span></span>
+                <input id="in-transport" name="transport" type="number" min="0" step="1" inputmode="numeric">
+                <span class="field-hint" id="hint-transport"></span>
+              </label>
+              <label class="field" for="in-contingency">
+                <span class="field-label"><span data-i18n="contingencyLabel">Contingency buffer</span><span class="unit-tag">%</span></span>
+                <input id="in-contingency" name="contingency" type="number" min="0" max="50" step="1" value="10" inputmode="numeric">
+              </label>
+            </div>
+            <div class="costs-foot">
+              <button type="button" class="link-btn" id="reset-costs" data-i18n="resetBtn">Reset to reference prices</button>
+            </div>
+          </section>
+
+          <section class="step-card" id="step-4">
+            <div class="step-head"><h2 class="step-title" data-i18n="step4">4 · Sights &amp; experiences to include</h2></div>
+            <p class="step-sub" data-i18n="step4Sub">Tick what you want to do — each fee is added once per traveler. Free places still go on your plan.</p>
+            <ul class="spot-list" id="spot-list"></ul>
+            <div class="custom-add">
+              <input id="custom-name" name="custom-name" type="text" maxlength="60" data-i18n-placeholder="customNamePlaceholder" placeholder="Activity name (e.g. sumo show)" aria-label="Custom activity name">
+              <input id="custom-fee" name="custom-fee" type="number" min="0" step="1" inputmode="numeric" data-i18n-placeholder="customFeePlaceholder" placeholder="Ticket cost" aria-label="Custom activity ticket cost">
+              <button type="button" class="btn-primary-sm" id="add-custom" data-i18n="addCustomBtn">Add</button>
+            </div>
+            <button type="button" class="calc-btn" id="calc-btn" data-i18n="calcBtn">Calculate trip cost</button>
+            <p class="calc-note" data-i18n="calcNote">Results update live as you change anything. The button logs the estimate and jumps to the totals.</p>
+          </section>
+
+        </div>
+
+        <aside class="result-card" id="result">
+          <div class="res-head">
+            <p class="res-eyebrow" data-i18n="resultEyebrow">Your estimate</p>
+            <div class="pill-group" id="res-currencies" role="group" aria-label="Display currency"></div>
+          </div>
+          <p class="total-label" data-i18n="totalLabel">Total trip cost</p>
+          <p class="total-value" id="res-total" aria-live="polite">—</p>
+          <p class="total-alt" id="res-total-alt"></p>
+          <div class="per-row"><span data-i18n="perPersonLabel">Per person</span><span class="per-value" id="res-per">—</span></div>
+
+          <h3 class="breakdown-title" data-i18n="breakdownTitle">What makes up the total</h3>
+          <ul class="breakdown">
+            <li class="bd-row" data-row="flights">
+              <div class="bd-head"><span class="bd-name" data-i18n="rowFlights">Flights</span><span class="bd-amount" id="bd-flights-amount">—</span></div>
+              <div class="bd-bar"><span id="bd-flights-bar"></span></div>
+              <p class="bd-detail" id="bd-flights-detail"></p>
+            </li>
+            <li class="bd-row" data-row="lodging">
+              <div class="bd-head"><span class="bd-name" data-i18n="rowLodging">Lodging</span><span class="bd-amount" id="bd-lodging-amount">—</span></div>
+              <div class="bd-bar"><span id="bd-lodging-bar"></span></div>
+              <p class="bd-detail" id="bd-lodging-detail"></p>
+            </li>
+            <li class="bd-row" data-row="food">
+              <div class="bd-head"><span class="bd-name" data-i18n="rowFood">Meals</span><span class="bd-amount" id="bd-food-amount">—</span></div>
+              <div class="bd-bar"><span id="bd-food-bar"></span></div>
+              <p class="bd-detail" id="bd-food-detail"></p>
+            </li>
+            <li class="bd-row" data-row="transport">
+              <div class="bd-head"><span class="bd-name" data-i18n="rowTransport">Local transport</span><span class="bd-amount" id="bd-transport-amount">—</span></div>
+              <div class="bd-bar"><span id="bd-transport-bar"></span></div>
+              <p class="bd-detail" id="bd-transport-detail"></p>
+            </li>
+            <li class="bd-row" data-row="sights">
+              <div class="bd-head"><span class="bd-name" data-i18n="rowSights">Sights &amp; tickets</span><span class="bd-amount" id="bd-sights-amount">—</span></div>
+              <div class="bd-bar"><span id="bd-sights-bar"></span></div>
+              <p class="bd-detail" id="bd-sights-detail"></p>
+            </li>
+            <li class="bd-row" data-row="contingency">
+              <div class="bd-head"><span class="bd-name" data-i18n="rowContingency">Contingency</span><span class="bd-amount" id="bd-contingency-amount">—</span></div>
+              <div class="bd-bar"><span id="bd-contingency-bar"></span></div>
+              <p class="bd-detail" id="bd-contingency-detail"></p>
+            </li>
+            <li class="bd-row bd-row--total" data-row="total">
+              <div class="bd-head"><span class="bd-name" data-i18n="rowTotal">Total</span><span class="bd-amount" id="bd-total-amount">—</span></div>
+              <p class="bd-detail" id="bd-total-detail"></p>
+            </li>
+          </ul>
+
+          <h3 class="breakdown-title" data-i18n="inCurrenciesTitle">Same total in three currencies</h3>
+          <table class="cur-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="curColCurrency">Currency</th>
+                <th scope="col" data-i18n="curColTotal">Total</th>
+                <th scope="col" data-i18n="curColPer">Per person</th>
+              </tr>
+            </thead>
+            <tbody id="cur-table"></tbody>
+          </table>
+
+          <div class="result-actions">
+            <button type="button" class="btn-secondary" id="copy-btn" data-i18n="copyBtn">Copy summary</button>
+            <button type="button" class="btn-secondary" id="print-btn" data-i18n="printBtn">Print summary</button>
+          </div>
+          <p class="copy-msg" id="copy-msg" role="status"></p>
+          <p class="result-footnote" data-i18n="resultFootnote">Planning estimate only — not a live quote. Edit any price above to match your own research.</p>
+          <p class="result-not-included" data-i18n="notIncluded">Not included: travel insurance, visas, shopping and drinks.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="notes-section container" id="how">
+      <div class="section-head">
+        <p class="section-no">HOW IT WORKS</p>
+        <h2 data-i18n="howTitle">How to read these numbers</h2>
+      </div>
+      <div class="notes-grid">
+        <div class="note-card">
+          <p class="note-no">01</p>
+          <h3 data-i18n="how1Title">Reference, not live prices</h3>
+          <p data-i18n="how1Body">Flights, hotels, meals, transport and tickets are approximate planning figures gathered in December 2026. They are not quotes from any booking site.</p>
+        </div>
+        <div class="note-card">
+          <p class="note-no">02</p>
+          <h3 data-i18n="how2Title">Every price is editable</h3>
+          <p data-i18n="how2Body">Change any unit price, the contingency rate, or the number of travelers, nights and rooms — the total recalculates instantly in your browser.</p>
+        </div>
+        <div class="note-card">
+          <p class="note-no">03</p>
+          <h3 data-i18n="how3Title">Currencies</h3>
+          <p data-i18n="how3Body">Totals are shown in USD, KRW and the destination’s local currency using fixed reference rates (USD 1 = ₩1,450). Check today’s rate before you book.</p>
+        </div>
+        <div class="note-card">
+          <p class="note-no">04</p>
+          <h3 data-i18n="how4Title">Meals and transport</h3>
+          <p data-i18n="how4Body">Meals and local transport are counted for each night plus one travel day (days = nights + 1). Sights are charged once per selected traveler.</p>
+        </div>
+      </div>
+
+      <div class="faq">
+        <h2 class="faq-title" data-i18n="faqTitle">Quick answers</h2>
+        <details open>
+          <summary data-i18n="faq1Q">Are these trip costs live prices?</summary>
+          <p data-i18n="faq1A">No. They are reference estimates gathered in December 2026 from typical fares, hotel rates, meal prices and attraction tickets. Treat them as a starting point and replace any number with the price you actually find.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq2Q">Can I plan a trip to a city that is not listed?</summary>
+          <p data-i18n="faq2A">This version covers 24 popular cities in 13 countries. For anywhere else, pick the closest listed city and overwrite the flight, hotel, food and transport prices — and add your own sights with their ticket cost.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq3Q">How is the contingency calculated?</summary>
+          <p data-i18n="faq3A">Contingency is a percentage of everything above it (flights, hotel, meals, transport and sights) and is added last. 10% is a common buffer for SIM cards, taxis, snacks and surprises.</p>
+        </details>
+        <details>
+          <summary data-i18n="faq4Q">Is anything I type sent to a server?</summary>
+          <p data-i18n="faq4A">No. All calculations run in your browser; nothing you enter leaves your device. Only anonymous page-view counts are collected through Google Analytics (G-DNGVSZ3SN9).</p>
+        </details>
+        <details>
+          <summary data-i18n="faq5Q">Can I install this as an app and use it offline?</summary>
+          <p data-i18n="faq5A">Yes. Use your browser’s “Add to Home Screen” or “Install app” option. The pages and city data are cached on your device, so the planner keeps working without a connection.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Affiliate gear -->
+    <section class="gear-section" id="gear">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no">GEAR</p>
+          <h2 data-i18n="gearTitle">Travel essentials that earn their place</h2>
+          <p class="section-sub" data-i18n="gearSub">Low-cost, pocket-sized gear that makes a trip smoother — a universal adapter, compression packing cubes, a memory-foam neck pillow, a leather passport wallet and a digital luggage scale, shipped from AliExpress.</p>
+        </div>
+        <div class="gear-grid">
+          <a class="gear-card" id="gear-1" data-affiliate="universal-adapter" href="https://s.click.aliexpress.com/e/_c3rOTvwH" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear1Cat">Universal adapter</p>
+            <p class="gear-name" data-i18n="gear1Name">Universal Travel Adapter (4 outlets, USB-C PD 65W)</p>
+            <p class="gear-desc" data-i18n="gear1Desc">One adapter for EU, UK, US and AU sockets, with 2 USB-A and 2 USB-C PD ports to charge a phone and a laptop from a single outlet.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-2" data-affiliate="packing-cubes" href="https://s.click.aliexpress.com/e/_c3xMSy2h" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear2Cat">Packing cubes</p>
+            <p class="gear-name" data-i18n="gear2Name">Compressible Packing Cubes Set (4–6 pcs)</p>
+            <p class="gear-desc" data-i18n="gear2Desc">Zip-down compression cubes that squash a week of clothes into carry-on size — pair them with your nights counter above.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-3" data-affiliate="neck-pillow" href="https://s.click.aliexpress.com/e/_c3v3uQfT" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear3Cat">Neck pillow</p>
+            <p class="gear-name" data-i18n="gear3Name">Memory Foam U-Shaped Travel Neck Pillow</p>
+            <p class="gear-desc" data-i18n="gear3Desc">Slow-rebound memory foam that supports your neck on long flights and night buses, with a washable cover.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-4" data-affiliate="passport-wallet" href="https://s.click.aliexpress.com/e/_c3u7R3FP" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear4Cat">Passport wallet</p>
+            <p class="gear-name" data-i18n="gear4Name">Leather Passport Wallet (RFID, card &amp; ticket slots)</p>
+            <p class="gear-desc" data-i18n="gear4Desc">Keep passport, boarding passes, cards and coins in one zippered, RFID-blocking wallet.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-5" data-affiliate="luggage-scale" href="https://s.click.aliexpress.com/e/_c3H947WN" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear5Cat">Luggage scale</p>
+            <p class="gear-name" data-i18n="gear5Name">Digital Luggage Scale (50 kg / 110 lb)</p>
+            <p class="gear-desc" data-i18n="gear5Desc">Weigh your suitcase before the airport and avoid excess-baggage fees at check-in.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+        </div>
+        <p class="disclosure" data-i18n="disclosure">Disclosure: As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <p class="footer-brand" data-i18n="brand">Global Trip Cost &amp; Spot Planner</p>
+        <p class="footer-text"><span data-i18n="footerText1">Trip cost &amp; sight planner from the</span> <a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a>.</p>
+      </div>
+      <div class="footer-links footer-downloads">
+        <p class="footer-links-title" data-i18n="footerShop">Digital downloads &amp; templates</p>
+        <p class="footer-note-inline" data-i18n="footerShopNote">Printable planners, 4K wallpapers and video loops made by the same studio.</p>
+        <ul>
+          <li><a href="https://comealive8.gumroad.com/l/2027-minimalist-planner" target="_blank" rel="noopener" data-gumroad="2027-minimalist-planner">2027 Minimalist Planner &amp; Calendar</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/4k-aesthetic-wallpaper-pack" target="_blank" rel="noopener" data-gumroad="4k-aesthetic-wallpaper-pack">4K Aesthetic Wallpaper Pack (10)</a> <span class="price-tag">$4.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/aesthetic-vertical-video-loops-pack" target="_blank" rel="noopener" data-gumroad="aesthetic-vertical-video-loops-pack">Vertical Video Loops Pack (9:16)</a> <span class="price-tag">$5.99</span></li>
+          <li><a class="store-link" href="https://comealive8.gumroad.com" target="_blank" rel="noopener" data-gumroad="store"><span data-i18n="browseStore">Browse the whole store</span> <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <p class="footer-links-title" data-i18n="footerAlso">Also from Everyday Smart Living</p>
+        <ul>
+          <li><a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a></li>
+          <li><a href="https://come0100-jpg.github.io/everyday-smart-tools/" target="_blank" rel="noopener">Everyday Smart Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/creator-text-tools/" target="_blank" rel="noopener">Creator Text Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/quick-file-converter/" target="_blank" rel="noopener">Quick File Converter</a></li>
+          <li><a href="https://come0100-jpg.github.io/marathon-pace-lab/" target="_blank" rel="noopener">Marathon Pace &amp; Ability Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/qr-share-kit/" target="_blank" rel="noopener">QR &amp; Share Kit</a></li>
+          <li><a href="https://come0100-jpg.github.io/global-size-unit-converter/" target="_blank" rel="noopener">Global Size &amp; Unit Converter</a></li>
+          <li><a href="https://come0100-jpg.github.io/runlog-shoe-mileage/" target="_blank" rel="noopener">RunLog: Shoe Mileage Tracker</a></li>
+        </ul>
+      </div>
+      <p class="footer-note" data-i18n="footerNote">Calculations run entirely in your browser — nothing you enter is uploaded. Shop links open Gumroad and gear links open AliExpress; nothing you type is shared with them. Only anonymous page-view and interaction counts are collected through Google Analytics (G-DNGVSZ3SN9).</p>
+    </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">© <span id="year">2026</span> Everyday Smart Living</p>
+      <p class="footer-copy" data-i18n="footerTagline">Plan once, travel smarter.</p>
+    </div>
+  </footer>
+
+  <div id="print-summary" aria-hidden="true"></div>
+
+  <noscript>
+    <p style="text-align:center;padding:1rem;">Global Trip Cost &amp; Spot Planner needs JavaScript to calculate costs in your browser. Nothing is uploaded.</p>
+  </noscript>
+
+  <script src="data.js?v=20261219a" defer></script>
+  <script src="app.js?v=20261219a" defer></script>
+</body>
+</html>
