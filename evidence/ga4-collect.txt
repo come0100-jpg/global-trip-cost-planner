@@ -1,0 +1,33 @@
+GA4 (measurement ID G-DNGVSZ3SN9) — live verification, 2026-12-19 (Chrome remote browser)
+
+Requests observed in performance resource entries: https://www.google-analytics.com/g/collect?...
+(stripped to the meaningful query parameters below; dl = https://come0100-jpg.github.io/global-trip-cost-planner/)
+
+1) Page view (load ?lang=en&v=5)
+   tid=G-DNGVSZ3SN9 & en=page_view
+   dl=https://come0100-jpg.github.io/global-trip-cost-planner/?lang=en&v=5
+
+2) City change Tokyo -> Osaka (select city)
+   en=trip_calculate & _ee=1
+   ep.source=city_change & ep.city=osaka & ep.city_name=Osaka & ep.country=japan
+   epn.adults=2 & epn.nights=5 & ep.hotel_tier=mid & epn.total_usd=2970
+
+3) Scroll (enhanced measurement)
+   en=scroll & epn.percent_scrolled=90
+
+4) Affiliate gear card click (universal adapter)
+   en=affiliate_click & _ee=1
+   ep.item=universal-adapter & ep.url=https://s.click.aliexpress.com/e/_c3rOTvwH
+   (plus enhanced measurement: en=click & ep.link_id=gear-1)
+
+5) Gumroad footer link click ("Browse the whole store")
+   en=gumroad_click & _ee=1
+   ep.item=store & ep.url=https://comealive8.gumroad.com
+
+Earlier load (?lang=en&v=3, Tokyo):
+   en=page_view
+   en=custom_spot_add & ep.name=Sumo show & epn.fee_usd=21 & ep.city=tokyo
+   dataLayer events also confirmed: spot_toggle (spot_id=tyo-shibuya, checked=true), trip_calculate
+   (source=button, city=tokyo, total_usd=3335, per_person_usd=1667, currency=KRW), copy_summary
+
+All requests carry tid=G-DNGVSZ3SN9.

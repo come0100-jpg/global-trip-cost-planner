@@ -1,0 +1,41 @@
+PWA verification — 2026-12-19 (live site https://come0100-jpg.github.io/global-trip-cost-planner/)
+
+manifest.webmanifest
+  HTTP 200, Content-Type: application/manifest+json
+  name: Global Trip Cost & Spot Planner
+  short_name: Trip Cost
+  start_url: ./   scope: ./   display: standalone
+  theme_color: #7c3aed   background_color: #f6f4fc
+  icons:
+    ./icon-192.png  192x192  image/png  200  (file is 192x192 PNG)
+    ./icon-512.png  512x512  image/png  200  (file is 512x512 PNG)  any + maskable
+
+index.html <head>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#7c3aed">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Trip Cost">
+  <meta name="mobile-web-app-capable" content="yes">
+
+Service worker (sw.js — CACHE gtcp-v3, network-first for same-origin, cache fallback when offline,
+external requests such as GA4 pass through without caching)
+  navigator.serviceWorker.getRegistrations():
+    scope = https://come0100-jpg.github.io/global-trip-cost-planner/
+    active.state = "activated", waiting = false, installing = false
+  navigator.serviceWorker.controller.state = "activated"
+  caches.keys() = ["gtcp-v3"]
+  caches.match() for every app-shell URL:
+    ./                              200
+    ./index.html                    200
+    ./style.css?v=20261219c         200
+    ./app.js?v=20261219c            200
+    ./data.js?v=20261219c           200
+    ./manifest.webmanifest          200
+    ./icon-192.png                  200
+    ./icon-512.png                  200
+  Registered from app.js on window load: navigator.serviceWorker.register('./sw.js')
+
+Runtime: window error / unhandledrejection listeners installed -> 0 errors after spot toggle,
+calculate and currency switches. 390px iframe check: document.scrollWidth == clientWidth (375) on both
+EN and KO pages (no horizontal overflow).

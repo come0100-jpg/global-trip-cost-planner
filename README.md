@@ -27,6 +27,14 @@ Live: https://come0100-jpg.github.io/global-trip-cost-planner/
 | `sw.js` | Service worker — cache-first same-origin shell, network passthrough for external requests (GA4) |
 | `icon-192.png`, `icon-512.png` | App icons |
 | `robots.txt`, `sitemap.xml` | Search engine basics |
+| `deploy-preview.png` | Live screenshot (EN, light, 1920×945) |
+| `evidence/` | Live verification: Korean dark mode, 390px mobile, Search Console indexing request, GA4 collect log, PWA check log |
+
+## PWA / offline notes
+
+- `sw.js` precaches the app shell (cache name `gtcp-v3`) and serves same-origin requests **network-first** with the cache as offline fallback, so online visitors always get the latest deploy and offline visitors keep a working planner. External requests (Google Analytics) are never intercepted or cached.
+- When you change `style.css`, `app.js` or `data.js`, bump the `?v=` query in `index.html` and in `sw.js` `APP_SHELL` (GitHub Pages caches assets for 10 minutes) and rename `CACHE_NAME` if the shell list changes.
+- Evidence of manifest validation, service-worker activation and cached shell URLs is in `evidence/pwa-check.txt`.
 
 ## GA4 events
 
