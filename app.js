@@ -655,17 +655,28 @@
     var rc = resCode();
     var city = currentCity();
 
-    // currency buttons
+    // currency buttons — rebuild only when the set of currencies changes, so a
+    // click that blurs an input never loses its target node mid-click
     var box = $('#res-currencies');
-    box.innerHTML = '';
-    resultCodes().forEach(function (code) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'pill-btn' + (code === rc ? ' is-active' : '');
-      btn.setAttribute('data-rcur', code === currentCountry().currency ? 'local' : code);
-      btn.textContent = code;
-      btn.setAttribute('aria-pressed', code === rc ? 'true' : 'false');
-      box.appendChild(btn);
+    var sig = resultCodes().join(',');
+    if (box.getAttribute('data-sig') !== sig) {
+      box.innerHTML = '';
+      resultCodes().forEach(function (code) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill-btn';
+        btn.setAttribute('data-rcur', code === currentCountry().currency ? 'local' : code);
+        btn.textContent = code;
+        box.appendChild(btn);
+      });
+      box.setAttribute('data-sig', sig);
+    }
+    $all('[data-rcur]', box).forEach(function (btn) {
+      var v = btn.getAttribute('data-rcur');
+      var codeVal = v === 'local' ? currentCountry().currency : v;
+      var on = codeVal === rc;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
     setText('res-total', money(r.total, rc));
@@ -962,7 +973,7 @@
         state.costs[key] = v / inputRate();
         renderResult();
       });
-      $('#in-' + key).addEventListener('blur', function () { syncCostInputs(); renderSpots(); renderResult(); });
+      $('#in-' + key).addEventListener('blur', function () { syncCostInputs(); });
     });
 
     $('#in-contingency').addEventListener('input', function (e) {
