@@ -113,6 +113,10 @@
       copyFailMsg: 'Copy did not work — select and copy the summary text instead.',
       resultFootnote: 'Planning estimate only — not a live quote. Edit any price above to match your own research.',
       notIncluded: 'Not included: travel insurance, visas, shopping and drinks.',
+      bookKicker: 'Compare real prices',
+      bookText: 'This estimate uses reference prices. Compare current tour, attraction ticket and hotel rates for your destination on Klook before you book.',
+      bookCta: 'Compare tour, ticket & hotel prices on Klook',
+      bookDisclosure: 'Affiliate disclosure: we may earn a commission from Klook bookings made through this link, at no extra cost to you.',
       howTitle: 'How to read these numbers',
       howNo: 'HOW IT WORKS',
       how1Title: 'Reference, not live prices',
@@ -153,13 +157,13 @@
       gear5Name: 'Digital Luggage Scale (50 kg / 110 lb)',
       gear5Desc: 'Weigh your suitcase before the airport and avoid excess-baggage fees at check-in.',
       gearCta: 'View on AliExpress ↗',
-      disclosure: 'Disclosure: As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you.',
+      disclosure: 'Disclosure: As an AliExpress Affiliate and a Travelpayouts partner (Klook), we earn from qualifying purchases at no extra cost to you.',
       footerText1: 'Trip cost & sight planner from the',
       footerShop: 'Digital downloads & templates',
       footerShopNote: 'Printable planners, 4K wallpapers and video loops made by the same studio.',
       browseStore: 'Browse the whole store',
       footerAlso: 'Also from Everyday Smart Living',
-      footerNote: 'Calculations run entirely in your browser — nothing you enter is uploaded. Shop links open Gumroad and gear links open AliExpress; nothing you type is shared with them. Only anonymous page-view and interaction counts are collected through Google Analytics (G-DNGVSZ3SN9).',
+      footerNote: 'Calculations run entirely in your browser — nothing you enter is uploaded. Shop links open Gumroad, gear links open AliExpress and booking links open Klook; nothing you type is shared with them. Only anonymous page-view and interaction counts are collected through Google Analytics (G-DNGVSZ3SN9).',
       footerTagline: 'Plan once, travel smarter.',
       printTitle: 'Trip cost estimate',
       printGenerated: 'Generated',
@@ -267,6 +271,10 @@
       copyFailMsg: '복사하지 못했습니다. 요약 문구를 직접 선택해 복사해 주세요.',
       resultFootnote: '참고용 추정치이며 실제 예약 가격이 아닙니다. 위 단가를 실제 가격으로 바꿔 사용하세요.',
       notIncluded: '제외 항목: 여행자 보험, 비자, 쇼핑, 음료.',
+      bookKicker: '실제 가격 확인하기',
+      bookText: '이 계산기는 참고 단가로 추정합니다. 예약 전에 클룩(Klook)에서 투어·입장권·호텔의 현재 가격을 비교해 보세요.',
+      bookCta: '클룩에서 투어·입장권·호텔 가격 비교하기',
+      bookDisclosure: '제휴 고지: 이 링크를 통해 클룩에서 예약하시면 추가 비용 없이 일정 수수료를 받을 수 있습니다.',
       howTitle: '숫자를 읽는 방법',
       howNo: '이용 안내',
       how1Title: '실시간 가격이 아닌 참고치',
@@ -307,13 +315,13 @@
       gear5Name: '디지털 휴대용 수하물 저울 (50kg / 110lb)',
       gear5Desc: '공항 가기 전에 캐리어 무게를 재어 초과 수하물 요금을 피하세요.',
       gearCta: '알리익스프레스에서 보기 ↗',
-      disclosure: '제휴 고지: 이 페이지는 알리익스프레스 제휴 프로그램의 일환으로, 링크를 통해 구매하시면 추가 비용 없이 일정 수수료를 받을 수 있습니다.',
+      disclosure: '제휴 고지: 이 페이지는 알리익스프레스 제휴 프로그램 및 Travelpayouts(Klook) 파트너의 일환으로, 링크를 통해 구매·예약하시면 추가 비용 없이 일정 수수료를 받을 수 있습니다.',
       footerText1: '여행 경비·명소 플래너 —',
       footerShop: '디지털 다운로드 & 템플릿',
       footerShopNote: '같은 스튜디오가 만든 출력용 플래너, 4K 배경화면, 영상 루프.',
       browseStore: '스토어 전체 보기',
       footerAlso: 'Everyday Smart Living의 다른 도구',
-      footerNote: '모든 계산은 브라우저 안에서만 이뤄지며 입력한 내용은 업로드되지 않습니다. 상점 링크는 Gumroad, 장비 링크는 알리익스프레스로 열리며 입력값은 전달되지 않습니다. Google Analytics(G-DNGVSZ3SN9)로 익명 조회·상호작용 수만 집계합니다.',
+      footerNote: '모든 계산은 브라우저 안에서만 이뤄지며 입력한 내용은 업로드되지 않습니다. 상점 링크는 Gumroad, 장비 링크는 알리익스프레스, 예약 링크는 클룩으로 열리며 입력값은 전달되지 않습니다. Google Analytics(G-DNGVSZ3SN9)로 익명 조회·상호작용 수만 집계합니다.',
       footerTagline: '한 번 계획하고, 더 현명하게 떠나세요.',
       printTitle: '여행 경비 추정',
       printGenerated: '생성',
@@ -1075,6 +1083,15 @@
       a.addEventListener('click', function () {
         var id = a.getAttribute('data-affiliate') || 'gear';
         track('affiliate_click', { item: id, url: a.getAttribute('href') });
+      });
+    });
+    $all('a[data-klook]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        track('affiliate_click', {
+          item: 'klook-' + (a.getAttribute('data-klook') || 'trip-planner'),
+          placement: 'result',
+          url: a.getAttribute('href')
+        });
       });
     });
     $all('a[href*="comealive8.gumroad.com"]').forEach(function (a) {

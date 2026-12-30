@@ -3,12 +3,12 @@
  * the latest deploy and offline visitors still get the cached planner).
  * External requests (Google Analytics, etc.) pass straight through and are never cached.
  */
-var CACHE_NAME = 'gtcp-v3';
+var CACHE_NAME = 'gtcp-v4';
 var APP_SHELL = [
   './',
   './index.html',
-  './style.css?v=20261219c',
-  './app.js?v=20261219c',
+  './style.css?v=20261231a',
+  './app.js?v=20261231a',
   './data.js?v=20261219c',
   './manifest.webmanifest',
   './icon-192.png',

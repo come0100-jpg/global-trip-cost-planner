@@ -43,6 +43,7 @@ Live: https://come0100-jpg.github.io/global-trip-cost-planner/
 ## Monetization & links
 
 - AliExpress affiliate tracking ID **`utility-trip-planner`** — 5 travel essentials (universal adapter, compression packing cubes, neck pillow, passport wallet, luggage scale), all `rel="sponsored nofollow noopener"` with an EN/KR disclosure.
+- **Klook (Travelpayouts, partner ID 833531)** — calculator-specific link `https://klook.tpo.lv/Z52zlJDi` (project `Come0100-jpg`, Sub ID `trip-planner`) in a booking callout under the result summary (`#klook-cta`, `data-klook="trip-planner"`, `rel="sponsored nofollow noopener"`), with an EN/KR affiliate disclosure. Clicks send the GA4 event `affiliate_click` with `item: klook-trip-planner` and `placement: result`.
 - Footer links to the Everyday Smart Living blog, Gumroad store/products and the 7 sister utility sites; the 7 sites link back here.
 
 ## Local development
